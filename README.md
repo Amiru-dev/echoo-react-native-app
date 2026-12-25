@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Echoo logo" width="140" />
+  <img src="assets/logo-dark.png" alt="Echoo logo" width="140" />
 </p>
 
 <h1 align="center">Echoo</h1>
