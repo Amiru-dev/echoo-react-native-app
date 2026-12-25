@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/logo-dark.png" alt="Echoo logo" width="140" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo.png" />
+    <img src="assets/logo.png" alt="Echoo logo" width="140" />
+  </picture>
 </p>
 
 <h1 align="center">Echoo</h1>
