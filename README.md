@@ -12,6 +12,15 @@
   A real-time mobile chat app built with React Native and Expo.
 </p>
 
+> **Echoo has two repositories — you need both to run the app**
+>
+> | Repository | What it is |
+> | --- | --- |
+> | [echoo-react-native-app](https://github.com/Amiru-dev/echoo-react-native-app) | Mobile client (React Native + Expo, TypeScript) |
+> | [echoo-backend](https://github.com/Amiru-dev/echoo-backend) | Backend REST + WebSocket API (Java, GlassFish, Hibernate, MySQL) |
+>
+> **Run order:** set up and start the backend first, then point the mobile app's `.env` at it.
+
 ## About
 
 Echoo is a React Native (Expo) chat application written in TypeScript. It connects to a REST + WebSocket backend to handle accounts, contacts and real-time one-to-one messaging.
@@ -39,13 +48,26 @@ This repository contains the **mobile client**. The backend (REST API + WebSocke
 - AsyncStorage for local persistence
 - Expo Camera, Image Picker and Media Library
 
+## Step 0 — Start the backend
+
+The mobile app talks to the **[echoo-backend](https://github.com/Amiru-dev/echoo-backend)** repository, so set it up and start it before running the app. Full instructions (MySQL schema, `.env`, NetBeans/GlassFish setup, troubleshooting) are in the [backend README](https://github.com/Amiru-dev/echoo-backend#readme).
+
+1. **Clone both repositories side by side:**
+   ```bash
+   git clone https://github.com/Amiru-dev/echoo-backend.git
+   git clone https://github.com/Amiru-dev/echoo-react-native-app.git
+   ```
+2. **Backend — database and server:** create the MySQL `echoo` database using [`db/schema.sql`](https://github.com/Amiru-dev/echoo-backend/blob/main/db/schema.sql), copy `.env.example` → `.env` and fill in your MySQL credentials, then open the project in NetBeans and run it on GlassFish (serves `http://localhost:8080/Echoo`).
+3. **Expose GlassFish through ngrok:** run `ngrok http 8080` and copy the `https://<something>.ngrok-free.app` host. An HTTPS tunnel is required because the app connects over `https://` and `wss://`.
+4. **App:** follow [Getting started](#getting-started) below — `npm install`, copy `.env.example` → `.env`, put the ngrok host in `EXPO_PUBLIC_APP_URL` (with `https://`, no trailing slash) and `EXPO_PUBLIC_WS_URL` (host only), then `npm start`.
+
 ## Getting started
 
 ### Prerequisites
 
 - Node.js 20.19+ and npm
 - [Expo Go](https://expo.dev/go) on a physical device, or Android Studio / Xcode for an emulator or simulator
-- A running backend that implements the REST + WebSocket API described below (or a tunnel such as ngrok pointing to it)
+- The backend running — see [Step 0 — Start the backend](#step-0--start-the-backend)
 
 ### Setup
 
